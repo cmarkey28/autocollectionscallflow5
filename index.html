@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vague Borrower • 65+ Days Past Due • Call Flow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Lato:wght@400;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #23303a;
+      --muted: #5e6b76;
+      --accent: #1f8fe5;
+      --bg: #f7f9fb;
+      --card: #ffffff;
+      --ok: #2ecc71;
+      --warn: #f39c12;
+      --radius: 12px;
+      --shadow: 0 6px 18px rgba(0, 0, 0, .06)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      line-height: 1.55;
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink)
+    }
+
+    header {
+      padding: 28px 20px 8px
+    }
+
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      margin: 0 0 10px;
+      font-size: 24px;
+      color: var(--ink)
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px 44px
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin: 14px 0
+    }
+
+    .instructions {
+      background: #eaf5ff;
+      border-left: 6px solid var(--accent)
+    }
+
+    details {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin: 12px 0;
+      overflow: hidden
+    }
+
+    summary {
+      padding: 14px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink)
+    }
+
+    .sect {
+      padding: 0 16px 16px
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e8f4fd;
+      color: #1667b1;
+      margin-left: 8px
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px
+    }
+
+    .row>div {
+      background: #f3f7fb;
+      border-radius: 10px;
+      padding: 10px
+    }
+
+    .label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em
+    }
+
+    .agent {
+      font-weight: 600
+    }
+
+    .borrower {
+      font-style: italic
+    }
+
+    .note {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #d9e3ec;
+      background: #fff;
+      font: inherit
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer
+    }
+
+    .btn.secondary {
+      background: #e9eff7;
+      color: #1b3b55
+    }
+
+    .callout {
+      border-left: 5px solid var(--accent);
+      background: #eaf5ff;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 10px 0
+    }
+
+    .warn {
+      border-left: 5px solid var(--warn);
+      background: #fff6e6
+    }
+
+    .ok {
+      border-left: 5px solid var(--ok);
+      background: #eafaf0
+    }
+
+    .coach {
+      border-left: 8px solid var(--accent);
+      padding: 22px
+    }
+
+    .coach h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 22px;
+      margin: 0 0 8px;
+      color: var(--ink)
+    }
+
+    .coach li {
+      font-size: 18px;
+      line-height: 1.4;
+      margin: 8px 0
+    }
+
+    .simple-steps {
+      margin: 10px 0 0 18px
+    }
+
+    .simple-steps li {
+      margin: 6px 0
+    }
+
+    .banner {
+      font-weight: 800;
+      font-size: 24px
+    }
+  </style>
+</head>
+
+<body>
+  <header class="wrap">
+    <h1>🧭 Vague Borrower – 65+ Past Due</h1>
+    <div class="card instructions">
+      <p>This mock auto collections call flow involves a vague borrower who is 65+ days past due and has received an RTC notice. The
+        interactive features allow you to plug in different amounts to simulate a real borrower interaction.</p>
+      <p><strong>How to use this call flow:</strong></p>
+      <ol class="simple-steps">
+        <li>Enter <strong>Days Past Due</strong> and dollar amounts in <em>Quick Fill</em>.</li>
+        <li>Click <strong>Apply</strong> to insert those values into the script below.</li>
+        <li>Open each step and read the <strong>Agent</strong> lines as written. Choose the sub-branch that matches the
+          borrower’s reply.</li>
+        <li>Once you have a commitment, schedule the payment and document the plan.</li>
+      </ol>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Quick Fill Panel (full width) -->
+    <div class="card">
+      <div class="row">
+        <div>
+          <div class="label">Quick Fill</div>
+          <div class="grid-3" style="margin-top:8px">
+            <label>Days Past Due<input id="v-dpd" type="number" min="0" placeholder="e.g., 35" /></label>
+            <label>Total Due ($)<input id="v-total" type="number" min="0" step="0.01" placeholder="e.g., 500" /></label>
+            <label>Partial Payment Today ($)<input id="v-first" type="number" min="0" step="0.01" placeholder="e.g., 100" /></label>
+          </div>
+          <div class="grid-3" style="margin-top:8px">
+            <label>Remaining Past Due ($)<input id="v-remaining" type="number" min="0" step="0.01" placeholder="e.g., 400" /></label>
+            <label>Follow-up Day<input id="v-day" type="text" placeholder="e.g., Friday / 15th" /></label>
+            <label>Agent Name (optional)<input id="v-agent" type="text" placeholder="e.g., Alex" /></label>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+            <button class="btn" id="apply">Apply</button>
+            <button class="btn secondary" id="reset">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blue Panel: Account Review -->
+    <div class="card instructions"><strong class="banner">Account Review</strong></div>
+
+    <!-- STEP 1: Open & State Facts (Vague Borrower) -->
+    <details open>
+      <summary>1) Open, confirm facts, propose resolution <span class="badge">Start here</span></summary>
+      <div class="sect">
+        <!-- UPDATED TALKOFFS START -->
+        <div class="agent">"You’re at <span data-token="DPD">65</span> DPD with $<span data-token="TOTAL">1500</span>
+          past due. Let’s take care of the full amount today so you’re current and out of risk."</div>
+
+        <!-- Negotiation Panel + Talkoffs -->
+        <div class="card instructions"><strong class="banner">Negotiation</strong></div>
+        <div class="card">
+          <details>
+            <summary>Borrower: “There’s no way I can make that payment today and I’m unsure how to get this taken care
+              of.”</summary>
+            <div class="sect">
+              <div class="agent">"Okay, that’s no problem. I’ve helped a lot of other people resolve situations like
+                this. How close can you get to that amount today?"</div>
+              <details>
+                <summary>Borrower: “I don’t think I can do much today, maybe $<span data-token="FIRST">100</span>.”
+                </summary>
+                <div class="sect">
+                  <div class="agent">"Okay great, $<span data-token="FIRST">100</span> today definitely helps, but let’s
+                    take a few minutes to talk through a few things. Do you mind if I ask what caused you to fall behind
+                    in the first place?"</div>
+                  <details>
+                    <summary>Borrower: “It’s a few things—medical expenses popped up and the cost of living isn’t coming
+                      down.”</summary>
+                    <div class="sect">
+                      <div class="agent">"I can totally understand that. I’d like to better understand your situation so
+                        we can come up with a plan to help resolve this before your loan rolls beyond the eligible for
+                        repossession date scheduled for <span data-token="DAY">the 15th</span>. Can you tell me about
+                        your pay cycles—how frequently do you get paid and when is your next paycheck?"</div>
+                      <details>
+                        <summary>Borrower: “I get paid bi-weekly on Fridays. My next paycheck is this coming Friday.”
+                        </summary>
+                        <div class="sect">
+                          <div class="agent">"Great. About how much do you expect to see in that paycheck?"</div>
+                          <details>
+                            <summary>Borrower: “About $2,500 every two weeks after taxes.”</summary>
+                            <div class="sect">
+                              <div class="agent">"And is there any other income coming into the household?"</div>
+                              <details>
+                                <summary>Borrower: “Yes, my spouse brings in another $1,500 every two weeks on the same
+                                  cycle.”</summary>
+                                <div class="sect">
+                                  <div class="agent">"Okay great—so roughly $4,000 coming in every two weeks. How much
+                                    is your rent or mortgage, and when is it due?"</div>
+                                  <details>
+                                    <summary>Borrower: “Rent is $2,000 each month due on the 1st.”</summary>
+                                    <div class="sect">
+                                      <div class="agent">"Any other fixed bills—utilities or phone lines?"</div>
+                                      <details>
+                                        <summary>Borrower: “About $1,000 per month in utilities.”</summary>
+                                        <div class="sect">
+                                          <div class="agent">"What about other obligations that have to be paid this
+                                            month?"</div>
+                                          <details>
+                                            <summary>Borrower: “We’re paying $1,000 on credit cards and $300 on medical
+                                              bills.”</summary>
+                                            <div class="sect">
+                                              <div class="agent">"Okay, that puts you at about $4,300 per month in
+                                                expenses. It sounds like you have enough left over to bring this account
+                                                current if we set this up correctly over the next couple of weeks.
+                                                Here’s how I’d structure it."</div>
+                                              <details>
+                                                <summary>Plan: partial today + staged follow-ups</summary>
+                                                <div class="sect">
+                                                  <div class="agent">"You mentioned you can make
+                                                    $<span data-token="FIRST">100</span> today—that shows commitment, so
+                                                    let’s process that now. With your next paycheck on
+                                                    <span data-token="DAY">Friday</span>, we’ll set up another
+                                                    $<span data-token="REMAIN">400</span> to cover the oldest past-due
+                                                    amount. That will help keep you under 90 DPD and stop the loan from
+                                                    rolling into the next stage of repossession assignment."</div>
+                                                  <details>
+                                                    <summary>Borrower: “Yeah, we can do that.”</summary>
+                                                    <div class="sect">
+                                                      <div class="agent">"Excellent. From there, let’s schedule
+                                                        additional **$500** payments to come out on each Friday you get
+                                                        paid for the next two pay periods. You will also have another
+                                                        payment coming due on <span data-token="DAY">the 15th</span> to
+                                                        consider."</div>
+                                                      <details>
+                                                        <summary>Borrower: “Okay, let’s go ahead with those
+                                                          arrangements.”</summary>
+                                                        <div class="sect">
+                                                          <div class="agent">"And while we’re here, to help avoid this
+                                                            from happening again, I can set you up with automatic
+                                                            payments drafted on a payday that best fits your monthly
+                                                            cash flow."</div>
+                                                          <details>
+                                                            <summary>Borrower: “Even better—let’s set that up as well.”
+                                                            </summary>
+                                                            <div class="sect">
+                                                              <div class="callout ok"><strong>Agent Action:</strong>
+                                                                <span class="note">Walk through scheduling: process today’s $<span data-token="FIRST">100</span>;
+                                                                schedule $<span data-token="REMAIN">400</span> for
+                                                                <span data-token="DAY">Friday</span>; schedule $500 on
+                                                                each of the next two pay-Fridays; set up autopay on
+                                                                borrower’s preferred payday.</span></div>
+                                                            </div>
+                                                          </details>
+                                                        </div>
+                                                      </details>
+                                                    </div>
+                                                  </details>
+                                                </div>
+                                              </details>
+                                            </div>
+                                          </details>
+                                        </div>
+                                      </details>
+                                    </div>
+                                  </details>
+                                </div>
+                              </details>
+                            </div>
+                          </details>
+                        </div>
+                      </details>
+                    </div>
+                  </details>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+        <!-- UPDATED TALKOFFS END -->
+
+      </div>
+    </details>
+
+    <!-- Blue Panel: Resolution -->
+    <div class="card instructions"><strong class="banner">Resolution</strong></div>
+
+    <details>
+      <summary>3) Secure commitment and schedule</summary>
+      <div class="sect">
+        <div class="callout ok"><strong>Agent Action:</strong> "To move forward with scheduling your payment, I just
+          need to confirm—are the funds available in your bank account today?" Schedule via ACH (or debit card where
+          eligible). Confirm date, amount, and receipt.</div>
+        <div class="callout warn"><strong>Remember:</strong> Stay empathetic; mirror language, summarize the plan, and
+          document notes clearly.</div>
+      </div>
+    </details>
+
+    <footer class="wrap">
+      <div class="card coach">
+        <h2>Coaching Tips</h2>
+        <ul>
+          <li>Keep momentum: facts → partial today → staged follow-ups aligned to pay dates.</li>
+          <li>Use simple math aloud to confirm feasibility and keep borrower engaged.</li>
+          <li>Always restate amount, date, and outcome (e.g., remain under 90 DPD / prevent assignment) before
+            scheduling.</li>
+        </ul>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function(){
+      const map = {
+        DPD: document.querySelectorAll('[data-token="DPD"]'),
+        TOTAL: document.querySelectorAll('[data-token="TOTAL"]'),
+        FIRST: document.querySelectorAll('[data-token="FIRST"]'),
+        REMAIN: document.querySelectorAll('[data-token="REMAIN"]'),
+        DAY: document.querySelectorAll('[data-token="DAY"]')
+      };
+      function getVal(id, fallback){
+        const node = document.getElementById(id);
+        if(!node) return fallback;
+        const v = (node.value||'').trim();
+        return v!=='' ? v : fallback;
+      }
+      function apply(){
+        const dpd = getVal('v-dpd','65');
+        const total = getVal('v-total','1500');
+        const first = getVal('v-first','100');
+        const remain = getVal('v-remaining','400');
+        const day = getVal('v-day','Friday');
+        map.DPD.forEach(el=>el.textContent = dpd);
+        map.TOTAL.forEach(el=>el.textContent = total);
+        map.FIRST.forEach(el=>el.textContent = first);
+        map.REMAIN.forEach(el=>el.textContent = remain);
+        map.DAY.forEach(el=>el.textContent = day);
+      }
+      const applyBtn = document.getElementById('apply');
+      const resetBtn = document.getElementById('reset');
+      if(applyBtn) applyBtn.addEventListener('click', apply);
+      if(resetBtn) resetBtn.addEventListener('click', function(){
+        ['v-dpd','v-total','v-first','v-remaining','v-day','v-agent'].forEach(function(id){
+          const n = document.getElementById(id); if(n) n.value='';
+        });
+        apply();
+      });
+      apply();
+    })();
+  </script>
+</body>
+
+</html>
